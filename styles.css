@@ -25,15 +25,8 @@
   --motion-slow: 520ms;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-float: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --iot-fade: 1;
-  --iot-scroll: 0px;
-  --iot-blur: 0px;
-  --iot-scale: 1;
-  --pointer-x: 0px;
-  --pointer-y: 0px;
   --scroll-progress: 0%;
   --scroll-ratio: 0;
-  --page-shift: 0px;
 }
 
 * {
@@ -76,20 +69,7 @@ body::before {
 }
 
 body::after {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  content: "";
-  background:
-    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 48%, transparent 100%),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 11px,
-      rgba(255, 255, 255, 0.018) 11px 12px
-    );
-  opacity: 0.62;
-  mix-blend-mode: screen;
+  content: none;
 }
 
 a {
@@ -405,28 +385,8 @@ button:focus-visible {
   contain: layout paint style;
   overflow: clip;
   pointer-events: none;
-  opacity: var(--iot-fade);
-  transform:
-    translate3d(calc(var(--pointer-x) * 0.65), calc(var(--iot-scroll) + (var(--pointer-y) * 0.45)), 0)
-    scale(var(--iot-scale));
   transform-origin: 55% 35%;
-  transition:
-    opacity var(--motion-fast) linear,
-    transform var(--motion-base) var(--ease-smooth);
-  will-change: opacity, transform;
-}
-
-body.is-scrolling .iot-stage {
-  transition: none;
-}
-
-body.is-scrolling .device-card,
-body.is-scrolling .scan-beam,
-body.is-scrolling .pulse-dot,
-body.is-scrolling .telemetry-strip span,
-body.is-scrolling .status-live::before,
-body.is-scrolling .network-line {
-  animation-play-state: paused;
+  will-change: transform, opacity;
 }
 
 .iot-stage::before {
@@ -449,28 +409,25 @@ body.is-scrolling .network-line {
   box-shadow: 0 0 26px rgba(56, 189, 248, 0.6);
   transform: rotate(24deg);
   transform-origin: right center;
-  animation: beam-sweep 8s ease-in-out infinite;
+  opacity: 0.72;
+  animation: beam-sweep 3.2s ease-in-out infinite;
 }
 
 .network-line {
   position: absolute;
   height: 2px;
   background: linear-gradient(90deg, rgba(34, 197, 94, 0), rgba(34, 197, 94, 0.86), rgba(56, 189, 248, 0));
-  background-size: 200% 100%;
   transform-origin: left center;
   opacity: 0.78;
-  animation: network-shimmer 4s ease-in-out infinite;
 }
 
 @keyframes network-shimmer {
   0%,
   100% {
-    background-position: 0% 50%;
-    opacity: 0.55;
+    opacity: 0.45;
   }
 
   50% {
-    background-position: 100% 50%;
     opacity: 0.92;
   }
 }
@@ -480,6 +437,7 @@ body.is-scrolling .network-line {
   right: 132px;
   width: 186px;
   transform: rotate(27deg);
+  animation: network-shimmer 3s ease-in-out infinite;
 }
 
 .line-two {
@@ -487,6 +445,7 @@ body.is-scrolling .network-line {
   right: 248px;
   width: 152px;
   transform: rotate(-35deg);
+  animation: network-shimmer 3.6s ease-in-out infinite -1.2s;
 }
 
 .line-three {
@@ -494,6 +453,7 @@ body.is-scrolling .network-line {
   right: 84px;
   width: 118px;
   transform: rotate(-17deg);
+  animation: network-shimmer 2.8s ease-in-out infinite -0.6s;
 }
 
 .pulse-dot {
@@ -503,7 +463,8 @@ body.is-scrolling .network-line {
   background: #dffcf0;
   border-radius: 50%;
   box-shadow: 0 0 20px rgba(223, 252, 240, 0.84);
-  animation: node-pulse 4.5s ease-in-out infinite;
+  opacity: 0.72;
+  animation: node-pulse 2.4s ease-in-out infinite;
 }
 
 .dot-one {
@@ -524,10 +485,7 @@ body.is-scrolling .network-line {
 }
 
 .signal-ring {
-  position: absolute;
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  border-radius: 50%;
-  opacity: 0.34;
+  display: none;
 }
 
 .ring-one {
@@ -562,6 +520,7 @@ body.is-scrolling .network-line {
   box-shadow:
     0 18px 54px rgba(0, 0, 0, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  will-change: transform;
   transition:
     transform var(--motion-base) var(--ease-smooth),
     border-color var(--motion-base) var(--ease-smooth),
@@ -595,34 +554,23 @@ body.is-scrolling .network-line {
 }
 
 .device-raspi {
-  animation:
-    float-device 6s var(--ease-float) infinite,
-    glow-breathe 4s ease-in-out infinite;
+  animation: float-device 4.2s ease-in-out infinite;
 }
 
 .device-esp {
-  animation:
-    float-device 5.5s var(--ease-float) infinite,
-    glow-breathe 3.8s ease-in-out infinite;
-  animation-delay: -1.2s, -0.8s;
+  animation: float-device 4.8s ease-in-out infinite -0.6s;
 }
 
 .device-jetson {
-  animation:
-    float-device-subtle 7s var(--ease-float) infinite,
-    glow-breathe-jet 4.5s ease-in-out infinite;
+  animation: float-device 5s ease-in-out infinite -1.4s;
 }
 
 .device-fpga {
-  animation:
-    float-device 6.5s var(--ease-float) infinite,
-    glow-breathe-fpga 5s ease-in-out infinite;
+  animation: float-device 4.5s ease-in-out infinite -2.2s;
 }
 
 .device-stm32 {
-  animation:
-    float-device-subtle 5.8s var(--ease-float) infinite,
-    glow-breathe-stm 4.2s ease-in-out infinite;
+  animation: float-device 4.1s ease-in-out infinite -3s;
 }
 
 .device-raspi {
@@ -1121,11 +1069,11 @@ h3 {
   padding: 26px;
   border-radius: var(--radius-large);
   overflow: hidden;
-  transform: translate3d(calc(var(--pointer-x) * -0.18), calc(var(--pointer-y) * -0.12), 0);
+  will-change: transform;
   transition:
-    transform var(--motion-base) var(--ease-smooth),
     border-color var(--motion-base) var(--ease-smooth),
-    box-shadow var(--motion-base) var(--ease-smooth);
+    box-shadow var(--motion-base) var(--ease-smooth),
+    background var(--motion-base) var(--ease-smooth);
 }
 
 .hero-card::before {
@@ -1169,19 +1117,19 @@ h3 {
   height: 6px;
   border-radius: 999px;
   background: linear-gradient(90deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.95));
-  animation: telemetry-wave 2.8s ease-in-out infinite;
+  animation: telemetry-wave 2s ease-in-out infinite;
 }
 
 .telemetry-strip span:nth-child(2) {
-  animation-delay: -0.4s;
+  animation-delay: -0.5s;
 }
 
 .telemetry-strip span:nth-child(3) {
-  animation-delay: -0.8s;
+  animation-delay: -1s;
 }
 
 .telemetry-strip span:nth-child(4) {
-  animation-delay: -1.2s;
+  animation-delay: -1.5s;
 }
 
 .profile-list {
@@ -1737,74 +1685,6 @@ h3 {
   }
 }
 
-@keyframes glow-breathe {
-  0%,
-  100% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 0 20px rgba(34, 197, 94, 0.15);
-  }
-
-  50% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 0 36px rgba(34, 197, 94, 0.28);
-  }
-}
-
-@keyframes glow-breathe-jet {
-  0%,
-  100% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 0 20px rgba(167, 139, 250, 0.15);
-  }
-
-  50% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 0 36px rgba(167, 139, 250, 0.28);
-  }
-}
-
-@keyframes glow-breathe-fpga {
-  0%,
-  100% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 0 20px rgba(244, 114, 182, 0.15);
-  }
-
-  50% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 0 36px rgba(244, 114, 182, 0.28);
-  }
-}
-
-@keyframes glow-breathe-stm {
-  0%,
-  100% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 0 20px rgba(251, 191, 36, 0.15);
-  }
-
-  50% {
-    box-shadow:
-      0 18px 54px rgba(0, 0, 0, 0.32),
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 0 36px rgba(251, 191, 36, 0.28);
-  }
-}
-
 @keyframes stage-rotate {
   0%,
   100% {
@@ -1890,13 +1770,6 @@ h3 {
     width: min(100%, 680px);
     min-height: 430px;
     margin: 0 auto;
-  }
-
-  .device-card,
-  .scan-beam,
-  .pulse-dot,
-  .signal-ring {
-    animation: none;
   }
 
   .scan-beam {
